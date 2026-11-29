@@ -72,6 +72,9 @@ public sealed class CookiesClientSideStorageTests
         var cookie = cookies.Single(c => c.Name == "X");
         Assert.IsNotNull(cookie);
         Assert.AreEqual("Y", cookie.Value);
+        Assert.IsTrue(cookie.HttpOnly);
+        Assert.IsTrue(cookie.Secure);
+        Assert.AreEqual(Microsoft.Net.Http.Headers.SameSiteMode.Strict, cookie.SameSite);
     }
 
     private sealed class FakeRequestCookiesCollection : IRequestCookieCollection
