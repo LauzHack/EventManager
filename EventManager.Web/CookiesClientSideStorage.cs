@@ -20,6 +20,11 @@ public sealed class CookiesClientSideStorage(HttpContext httpContext) : ClientSi
     public override void Set(string key, string value)
     {
         _current[key] = value;
-        httpContext.Response.Cookies.Append(key, value);
+        httpContext.Response.Cookies.Append(key, value, new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict
+        });
     }
 }
